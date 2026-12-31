@@ -1,6 +1,7 @@
 // Streaming exact dot product for one 320-weight Base-3 packed block.
 // One byte encodes five ternary weights at positions j+64*g.
 // Five signed int8 activations accompany each byte; 64 beats complete a block.
+// The 48-bit input beat keeps the module suitable for a narrow streaming bus.
 module ternary_dot5_stream (
     input  logic               clk,
     input  logic               rst_n,
