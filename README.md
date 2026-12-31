@@ -2,24 +2,27 @@
 
 A reproducible study of ternary-weight encodings and AVX-512 matrix-vector kernels, including validation and benchmark reports.
 
-## Project package
+## Publication status
 
-The complete audited source package is provided in [`AdaptiveRadixLab_v3_audited.zip`](./AdaptiveRadixLab_v3_audited.zip). Extract the archive to access the Python codecs and benchmarks, native C++ kernels and tests, CI workflow, raw benchmark runs, and English/Arabic technical and validation reports.
+The public repository has been created. The complete audited v3 source archive is **not yet attached to this repository**; its upload is pending because the current browser upload session cannot access the workspace-mounted archive. Do not treat this repository as a complete source publication until `AdaptiveRadixLab_v3_audited.zip` and/or the extracted source tree appear here.
 
 ## Scope and limitations
 
-This repository is a benchmark and validation study. It does **not** claim a novel processor architecture, a completed adaptive radix planner, production LLM inference, RTL/FPGA/ASIC implementation, or energy-efficiency results. The benchmark results must be interpreted with the platform and workload limitations documented in the reports.
+This is a benchmark and validation study. It does **not** claim a novel processor architecture, a completed adaptive radix planner, production LLM inference, RTL/FPGA/ASIC implementation, or energy-efficiency results. Benchmark results must be interpreted with the platform and workload limitations documented in the reports.
 
-## Validation
+## Local validation of the audited package
 
-The audited package was checked with:
+The archive currently available in the working environment was verified with:
 
+- ZIP integrity check — passed.
 - `python -m pytest -q` — 13 tests passed.
 - `python -m compileall -q .` — passed.
 - `make -C native test` — passed with AddressSanitizer and UndefinedBehaviorSanitizer on the tested AVX-512-capable host.
 
-See `VALIDATION_REPORT.md`, `VALIDATION_REPORT_AR.md`, `TECHNICAL_REPORT.md`, and `TECHNICAL_REPORT_AR.md` inside the package for details.
+## Prior art
+
+See [PRIOR_ART_REVIEW.md](./PRIOR_ART_REVIEW.md) for a dated review of related ternary encodings and SIMD kernels. The review identifies substantial overlap with recent published and upstream work; no novelty claim is made.
 
 ## License
 
-See the `LICENSE` file included in the project package.
+The project package includes its `LICENSE` file. The complete package upload is pending.
