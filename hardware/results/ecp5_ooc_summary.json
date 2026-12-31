@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "workflow_run_id": 52910672670,
+  "source_commit": "af46b0e4afceaa7a75416cc217aa5957f434a1dc",
+  "tool": "nextpnr-ecp5 0.9-3",
+  "device": "LFE5U-25F",
+  "package": "CABGA381",
+  "speed_grade": 6,
+  "mode": "out-of-context",
+  "frequency_constraint_mhz": 100,
+  "achieved_max_frequency_mhz": 217.06,
+  "utilization": {
+    "TRELLIS_COMB_used": 489,
+    "TRELLIS_COMB_available": 24288,
+    "TRELLIS_FF_used": 72,
+    "TRELLIS_FF_available": 24288
+  },
+  "limitations": [
+    "No board-level I/O constraints or bitstream.",
+    "OOC block result only; not board timing or board validation."
+  ]
+}

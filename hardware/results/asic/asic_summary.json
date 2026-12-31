@@ -1,0 +1,50 @@
+{
+  "status": "RTL-to-GDS physical-design flow completed successfully",
+  "workflow_run_id": 52910672670,
+  "source_commit": "af46b0e4afceaa7a75416cc217aa5957f434a1dc",
+  "flow": "OpenROAD Flow Scripts",
+  "platform": "sky130hd",
+  "corner": "TT, 0.025 C, 1.80 V",
+  "clock_constraint_ns": 10,
+  "timing": {
+    "fmax_mhz": 259.257,
+    "worst_setup_slack_ns": 6.14282,
+    "worst_hold_slack_ns": 0.473654,
+    "setup_tns_ns": 0,
+    "hold_tns_ns": 0
+  },
+  "physical": {
+    "standard_cell_area_um2": 20034.2,
+    "core_area_um2": 52655.5,
+    "die_area_um2": 55142.8,
+    "stdcell_utilization": 0.380477,
+    "stdcell_count": 3221,
+    "sequential_cells": 72,
+    "pad_cells": 0,
+    "macros": 0
+  },
+  "routing": {
+    "final_detailed_route_drc_errors": 0,
+    "router_flow_errors": 0,
+    "router_warnings": 10,
+    "warning": "DRT-0349: LEF58_ENCLOSURE with no CUTCLASS unsupported; skipped for mcon/via layers"
+  },
+  "formal": {
+    "lec": "passed; synthesized and final routed netlists identical",
+    "sec": "passed under dual-rail steady-state abstraction",
+    "caveat": "No reset window was supplied; 72 state bits remained X-unknown in the SEC setup. This is not an RTL functional proof."
+  },
+  "power": {
+    "estimated_total_mw": 2.72964,
+    "caveat": "Vectorless/default activity estimate only; STA-2402 activity propagation did not converge after 50 passes. Not validated power."
+  },
+  "artifacts": {
+    "gds": "GitHub Actions artifact adaptive-radixlab-sky130hd-asic",
+    "gds_bytes": 3449342
+  },
+  "limitations": [
+    "Core-only; no pad ring or package I/O.",
+    "No fabrication, foundry signoff, or LVS signoff.",
+    "Exploratory RTL-to-GDS result, not tapeout-ready."
+  ]
+}
