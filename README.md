@@ -4,7 +4,7 @@ A reproducible study of ternary-weight encodings and AVX-512 matrix-vector kerne
 
 ## Publication status
 
-The public repository has been created. The complete audited v3 source archive is **not yet attached to this repository**; its upload is pending because the current browser upload session cannot access the workspace-mounted archive. Do not treat this repository as a complete source publication until `AdaptiveRadixLab_v3_audited.zip` and/or the extracted source tree appear here.
+The public repository has been created. The complete v3 source archive is **not yet attached to this repository**. The corrected package contains 38 files and is available in the ChatGPT workspace as `AdaptiveRadixLab_v3_completed.zip` (SHA-256: `5bd1c9b59b03ef78ed805e08fb10160e7403e3c7615bd95fffbc835e0c85da6a`). The connected GitHub interface can create text blobs, trees and commits, but it has no binary-attachment transfer path from the workspace file; the browser session cannot access that mounted file either. Do not treat this repository as a complete source publication until the archive or extracted source tree appears here.
 
 ## Scope and limitations
 
