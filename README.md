@@ -10,6 +10,13 @@ The public repository has been created. The complete audited v3 source archive i
 
 This is a benchmark and validation study. It does **not** claim a novel processor architecture, a completed adaptive radix planner, production LLM inference, RTL/FPGA/ASIC implementation, or energy-efficiency results. Benchmark results must be interpreted with the platform and workload limitations documented in the reports.
 
+## Prior-art review
+
+- [English prior-art and novelty review](./PRIOR_ART_REVIEW.md)
+- [مراجعة السوابق البحثية والجِدّة](./PRIOR_ART_REVIEW_AR.md)
+
+The review identifies substantial overlap with published and upstream work. No novelty claim is made.
+
 ## Local validation of the audited package
 
 The archive currently available in the working environment was verified with:
@@ -18,10 +25,6 @@ The archive currently available in the working environment was verified with:
 - `python -m pytest -q` — 13 tests passed.
 - `python -m compileall -q .` — passed.
 - `make -C native test` — passed with AddressSanitizer and UndefinedBehaviorSanitizer on the tested AVX-512-capable host.
-
-## Prior art
-
-See [PRIOR_ART_REVIEW.md](./PRIOR_ART_REVIEW.md) for a dated review of related ternary encodings and SIMD kernels. The review identifies substantial overlap with recent published and upstream work; no novelty claim is made.
 
 ## License
 
