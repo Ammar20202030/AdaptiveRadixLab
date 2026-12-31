@@ -1,0 +1,41 @@
+name: RTL and ECP5 synthesis smoke
+
+on:
+  push:
+    paths:
+      - "hardware/rtl/**"
+      - ".github/workflows/hardware.yml"
+  pull_request:
+    paths:
+      - "hardware/rtl/**"
+      - ".github/workflows/hardware.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  rtl-simulation-and-fpga-synthesis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install free open-source EDA tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog yosys
+
+      - name: Simulate RTL against the self-checking testbench
+        run: |
+          mkdir -p build/rtl
+          iverilog -g2012 -s tb_ternary_dot5_stream \
+            -o build/rtl/ternary_dot5_stream.vvp \
+            hardware/rtl/ternary_dot5_stream.sv \
+            hardware/rtl/tb_ternary_dot5_stream.sv
+          vvp build/rtl/ternary_dot5_stream.vvp
+
+      - name: Synthesize for Lattice ECP5 fabric
+        run: |
+          mkdir -p build/ecp5
+          yosys -p 'read_verilog -sv hardware/rtl/ternary_dot5_stream.sv; hierarchy -check -top ternary_dot5_stream; synth_ecp5 -top ternary_dot5_stream -json build/ecp5/ternary_dot5_stream.json; stat'
