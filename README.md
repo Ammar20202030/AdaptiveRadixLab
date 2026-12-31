@@ -10,7 +10,7 @@ The public repository now contains the prior-art reviews plus the first hardware
 
 ## Hardware CI results
 
-[GitHub Actions RTL/FPGA/ASIC run](https://github.com/Ammar20202030/AdaptiveRadixLab/actions/runs/52910672670)
+[Latest successful GitHub Actions RTL/FPGA/ASIC run](https://github.com/Ammar20202030/AdaptiveRadixLab/actions/runs/52911803280)
 
 - Icarus Verilog self-checking simulation — passed.
 - Yosys ECP5 synthesis — passed.
