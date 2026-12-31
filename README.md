@@ -4,7 +4,7 @@ A reproducible study of ternary-weight encodings, native CPU kernels, adaptive r
 
 ## Publication status
 
-The public repository now contains the prior-art reviews plus the first hardware implementation slice: the streaming Base-3 RTL, its self-checking SystemVerilog testbench, Sky130HD design configuration, and GitHub Actions EDA workflow.
+The public repository now contains the prior-art reviews plus the first hardware implementation slice: the streaming Base-3 RTL, its self-checking SystemVerilog testbench, Sky130HD design configuration, GitHub Actions EDA workflow, and verified ECP5/ASIC metric summaries.
 
 **The complete AdaptiveRadixLab v4 source package is not yet mirrored into this repository.** The complete v4 archive is delivered separately in the ChatGPT conversation. Do not treat this GitHub repository as a complete source publication until the remaining Python, C++, benchmark, test, and report files have been added.
 
@@ -17,6 +17,12 @@ The public repository now contains the prior-art reviews plus the first hardware
 - nextpnr-ecp5 out-of-context placement/routing — passed; estimated 217.06 MHz under a 100 MHz constraint.
 - OpenROAD Flow Scripts Sky130HD RTL-to-GDS — passed; GDS generated.
 - Sky130HD final report: 20,034.2 µm² standard-cell area, 38.05% utilization, 259.26 MHz estimated Fmax under a 10 ns clock constraint, 6.14 ns setup slack, and zero final detailed-route DRC errors.
+
+Machine-readable reports:
+- [ECP5 out-of-context result](./hardware/results/ecp5_ooc_summary.json)
+- [Sky130HD ASIC result](./hardware/results/asic/asic_summary.json)
+
+The GitHub Actions run also retains downloadable artifacts, including the placed ECP5 block and Sky130HD GDS/DEF/SPEF reports.
 
 These are exploratory block-level implementation results. The ECP5 run is out-of-context and has no board I/O constraints or bitstream. The ASIC result is core-only with no pad ring, no fabrication, and no foundry signoff. The vectorless power estimate is not validated.
 
