@@ -1,4 +1,4 @@
-timescale 1ns/1ps
+`timescale 1ns/1ps
 module tb_ternary_dot5_stream;
     logic clk=0, rst_n=0, start=0, in_valid=0;
     logic [7:0] packed_byte;
