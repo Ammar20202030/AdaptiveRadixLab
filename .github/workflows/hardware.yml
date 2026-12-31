@@ -1,13 +1,13 @@
-name: RTL simulation and ECP5 implementation smoke
+name: RTL, FPGA and ASIC implementation smoke
 
 on:
   push:
     paths:
-      - "hardware/rtl/**"
+      - "hardware/**"
       - ".github/workflows/hardware.yml"
   pull_request:
     paths:
-      - "hardware/rtl/**"
+      - "hardware/**"
       - ".github/workflows/hardware.yml"
 
 permissions:
@@ -47,3 +47,32 @@ jobs:
             --json build/ecp5/ternary_dot5_stream.json \
             --textcfg build/ecp5/ternary_dot5_stream.config \
             --report build/ecp5/ternary_dot5_stream_report.json
+
+  asic-sky130hd:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    container:
+      image: openroad/orfs:latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run Sky130HD RTL-to-GDS flow with OpenROAD Flow Scripts
+        run: |
+          cd /OpenROAD-flow-scripts
+          source ./env.sh
+          cp -a "$GITHUB_WORKSPACE/hardware/asic/designs/." ./flow/designs/
+          cd ./flow
+          make DESIGN_CONFIG=./designs/sky130hd/ternary_dot5_stream/config.mk
+          mkdir -p "$GITHUB_WORKSPACE/hardware/asic/build"
+          cp -a results/sky130hd/ternary_dot5_stream "$GITHUB_WORKSPACE/hardware/asic/build/results"
+          cp -a reports/sky130hd/ternary_dot5_stream "$GITHUB_WORKSPACE/hardware/asic/build/reports"
+          cp -a logs/sky130hd/ternary_dot5_stream "$GITHUB_WORKSPACE/hardware/asic/build/logs"
+
+      - name: Upload Sky130HD physical-design reports and GDS
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: adaptive-radixlab-sky130hd-asic
+          path: hardware/asic/build/
+          if-no-files-found: warn
