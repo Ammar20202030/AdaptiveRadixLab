@@ -45,8 +45,16 @@ jobs:
           nextpnr-ecp5 --25k --package CABGA381 --speed 6 \
             --out-of-context --freq 100 \
             --json build/ecp5/ternary_dot5_stream.json \
-            --textcfg build/ecp5/ternary_dot5_stream.config \
+            --write build/ecp5/ternary_dot5_stream_placed.json \
             --report build/ecp5/ternary_dot5_stream_report.json
+
+      - name: Upload ECP5 placement and timing reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: adaptive-radixlab-ecp5-ooc
+          path: build/ecp5/
+          if-no-files-found: warn
 
   asic-sky130hd:
     runs-on: ubuntu-latest
