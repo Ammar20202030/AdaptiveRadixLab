@@ -22,9 +22,10 @@ The review identifies substantial overlap with published and upstream work. No n
 The archive currently available in the working environment was verified with:
 
 - ZIP integrity check — passed.
-- `python -m pytest -q` — 13 tests passed.
+- `python -m pytest -q` — 15 tests passed.
 - `python -m compileall -q .` — passed.
-- `make -C native test` — passed with AddressSanitizer and UndefinedBehaviorSanitizer on the tested AVX-512-capable host.
+- `make -C native test` — passed with AddressSanitizer and UndefinedBehaviorSanitizer under GCC 14.2 and Clang 17 on the tested AVX-512-capable host.
+- Strict int32 byte-codec validation — float, boolean, string and out-of-range inputs rejected by tests.
 
 ## License
 
