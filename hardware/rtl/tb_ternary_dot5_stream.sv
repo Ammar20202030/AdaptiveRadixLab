@@ -1,6 +1,4 @@
 `timescale 1ns/1ps
-// Three deterministic full-block vectors; Python oracle separately checks 500 random blocks.
-// CI also runs ECP5 out-of-context place-and-route and Sky130HD physical design.
 module tb_ternary_dot5_stream;
     logic clk=0, rst_n=0, start=0, in_valid=0;
     logic [7:0] packed_byte;
@@ -11,19 +9,32 @@ module tb_ternary_dot5_stream;
     integer x[0:319];
     integer expected;
     integer j,g,code,byte_code,k;
+    integer count_neg=0, count_zero=0, count_pos=0;
     ternary_dot5_stream dut(.*);
     always #5 clk=~clk;
 
-    task automatic run_case(input integer seed);
+    task automatic run_case(input logic [31:0] seed);
+        logic [31:0] rng;
         begin
             expected=0;
+            // Preserve every seed. Use a nonzero fallback only for xorshift's
+            // absorbing all-zero state; do not collapse adjacent seed values.
+            rng = (seed == 32'd0) ? 32'h6D2B79F5 : seed;
             for (k=0;k<320;k=k+1) begin
-                case ((k*17+seed*13)%7)
-                    0,1: w[k]=0;
-                    2,3,4: w[k]=1;
-                    default: w[k]=-1;
+                // Unsigned xorshift32 avoids signed remainder bias.
+                rng = rng ^ (rng << 13);
+                rng = rng ^ (rng >> 17);
+                rng = rng ^ (rng << 5);
+                case (rng % 32'd3)
+                    0: begin w[k]=0;  count_zero=count_zero+1; end
+                    1: begin w[k]=1;  count_pos=count_pos+1; end
+                    default: begin w[k]=-1; count_neg=count_neg+1; end
                 endcase
-                x[k]=((k*29+seed*7)%255)-127;
+                rng = rng ^ (rng << 13);
+                rng = rng ^ (rng >> 17);
+                rng = rng ^ (rng << 5);
+                x[k]=(rng & 32'd255);
+                if (x[k] > 127) x[k]=x[k]-256;
                 expected=expected+w[k]*x[k];
             end
             @(negedge clk);
@@ -57,9 +68,19 @@ module tb_ternary_dot5_stream;
         activations='0;
         repeat(3) @(negedge clk);
         rst_n=1;
-        run_case(1);
-        run_case(2);
-        run_case(7);
+        // Three directed seeds plus 256 distinct deterministic seeds.
+        run_case(32'd1);
+        run_case(32'd2);
+        run_case(32'd7);
+        for (integer s=11;s<267;s=s+1) run_case(s);
+        if (count_neg == 0 || count_zero == 0 || count_pos == 0) begin
+            $display("FAIL ternary coverage neg=%0d zero=%0d pos=%0d",
+                     count_neg,count_zero,count_pos);
+            $fatal(1);
+        end
+        $display("TERNARY_COUNTS neg=%0d zero=%0d pos=%0d",
+                 count_neg,count_zero,count_pos);
+        $display("RTL_RANDOMIZED_CASES=259");
         $display("RTL_TEST_PASS");
         $finish;
     end
