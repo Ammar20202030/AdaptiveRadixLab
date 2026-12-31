@@ -1,5 +1,6 @@
 `timescale 1ns/1ps
 // Three deterministic full-block vectors; Python oracle separately checks 500 random blocks.
+// CI also runs ECP5 out-of-context place-and-route and Sky130HD physical design.
 module tb_ternary_dot5_stream;
     logic clk=0, rst_n=0, start=0, in_valid=0;
     logic [7:0] packed_byte;
