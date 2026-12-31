@@ -1,6 +1,4 @@
 `timescale 1ns/1ps
-// Three deterministic full-block vectors; Python oracle separately checks 500 random blocks.
-// CI also runs ECP5 out-of-context place-and-route and Sky130HD physical design.
 module tb_ternary_dot5_stream;
     logic clk=0, rst_n=0, start=0, in_valid=0;
     logic [7:0] packed_byte;
@@ -11,19 +9,29 @@ module tb_ternary_dot5_stream;
     integer x[0:319];
     integer expected;
     integer j,g,code,byte_code,k;
+    integer prng;
     ternary_dot5_stream dut(.*);
     always #5 clk=~clk;
 
     task automatic run_case(input integer seed);
         begin
             expected=0;
+            prng=seed | 1;
             for (k=0;k<320;k=k+1) begin
-                case ((k*17+seed*13)%7)
-                    0,1: w[k]=0;
-                    2,3,4: w[k]=1;
+                // Deterministic xorshift32 stream: reproducible randomized weights/activations.
+                prng=prng ^ (prng << 13);
+                prng=prng ^ (prng >> 17);
+                prng=prng ^ (prng << 5);
+                case (prng % 3)
+                    0: w[k]=0;
+                    1: w[k]=1;
                     default: w[k]=-1;
                 endcase
-                x[k]=((k*29+seed*7)%255)-127;
+                prng=prng ^ (prng << 13);
+                prng=prng ^ (prng >> 17);
+                prng=prng ^ (prng << 5);
+                x[k]=(prng & 255);
+                if (x[k] > 127) x[k]=x[k]-256;
                 expected=expected+w[k]*x[k];
             end
             @(negedge clk);
@@ -57,9 +65,12 @@ module tb_ternary_dot5_stream;
         activations='0;
         repeat(3) @(negedge clk);
         rst_n=1;
+        // Directed seeds plus 256 deterministic randomized blocks.
         run_case(1);
         run_case(2);
         run_case(7);
+        for (integer s=11;s<267;s=s+1) run_case(s);
+        $display("RTL_RANDOMIZED_CASES=259");
         $display("RTL_TEST_PASS");
         $finish;
     end
