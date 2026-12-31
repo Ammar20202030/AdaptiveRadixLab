@@ -1,4 +1,4 @@
-name: RTL and ECP5 synthesis smoke
+name: RTL simulation and ECP5 implementation smoke
 
 on:
   push:
@@ -14,9 +14,9 @@ permissions:
   contents: read
 
 jobs:
-  rtl-simulation-and-fpga-synthesis:
+  rtl-simulation-and-fpga-implementation:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -24,7 +24,7 @@ jobs:
       - name: Install free open-source EDA tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y iverilog yosys
+          sudo apt-get install -y iverilog yosys nextpnr-ecp5
 
       - name: Simulate RTL against the self-checking testbench
         run: |
@@ -39,3 +39,11 @@ jobs:
         run: |
           mkdir -p build/ecp5
           yosys -p 'read_verilog -sv hardware/rtl/ternary_dot5_stream.sv; hierarchy -check -top ternary_dot5_stream; synth_ecp5 -top ternary_dot5_stream -json build/ecp5/ternary_dot5_stream.json; stat'
+
+      - name: Place and route as an out-of-context ECP5 block
+        run: |
+          nextpnr-ecp5 --25k --package CABGA381 --speed 6 \
+            --out-of-context --freq 100 \
+            --json build/ecp5/ternary_dot5_stream.json \
+            --textcfg build/ecp5/ternary_dot5_stream.config \
+            --report build/ecp5/ternary_dot5_stream_report.json
